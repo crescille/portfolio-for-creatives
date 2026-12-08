@@ -30,7 +30,7 @@
                 <a href="work.html" class="nav-link-primary"><span>Work</span></a>
               </li>
               <li class="nav-branding-item">
-                <a href="play.html" class="nav-link-primary"><span>Play</span></a>
+                <a href="archive.html" class="nav-link-primary"><span>Archive</span></a>
               </li>
               <li class="nav-branding-item">
                 <a href="about.html" class="nav-link-primary"><span>About</span></a>
@@ -41,322 +41,65 @@
       </header>
     </section>
 
-<section class="about-canvas" tabindex="0" aria-label="About me, surrounded by photos. Drag to explore.">
-  <div class="about-world">
-    <div class="about-center">
-      <h1 class="hero-headline">About me</h1>
-      <p>I'm Crescille Angel Buyuccan, a branding designer with a curious mind and a love for trying new things. I'm drawn to playful ideas, unexpected directions, and work that is pretty cool and rad.</p>
-      <p>When I’m not designing, you can usually find me touching grass, spending time in nature, listening to music, or taking a dance class or two. I’m always finding new ways to express myself creatively, and often, what I explore outside of design finds its way back into my work.
-</p>
-      <a href="#" class="work-accordion-link">Download my resume</a>
-      <div class="hero-about-bottom">
-        <h2 class="hero-label">Education</h2>
-        <p class="hero-value">Capilano University
-        <br> Bachelor of Design in Visual Communication
-        <br> 2023 - Present</p>
-      </div>
+
+
+    <div class="project-wrapper-full-width">
+      <main class="project-full-width">
+        <div class="project-description-container about-intro">
+          <div class="col-1 width-two-thirds">
+            <div class="project-title">
+<h1 class="hero-headline-about" data-type-in="40">Me, me, me (&#x1F978;) </h1>
+            </div>
+            <div class="project-description">
+              <p data-type-in="8">I'm Crescille Angel Buyuccan, a branding designer with a curious mind and a love for trying new things. I'm drawn to playful ideas, unexpected directions, and work that is pretty cool and rad.</p>
+              <p data-type-in="8">When I'm not caught in the never-ending cycle of pushing pixels, you can usually find me touching grass, frolicking in nature, jamming to music, or taking a dance class or two. I'm always finding new ways to express myself creatively, and often, what I explore outside of design finds its way back into my work.</p>
+            </div>
+
+            <div class="about-intro-photos">
+              <figure class="about-extra-media"><img src="assets/images/Placeholder-Portrait.jpg" alt="Describe the photo" /></figure>
+              <figure class="about-extra-media"><img src="assets/about/crescille-buyuccan--monkey.jpg" alt="Describe the photo" /></figure>
+              <figure class="about-extra-media"><img src="assets/images/Placeholder-Portrait3.jpg" alt="Describe the photo" /></figure>
+            </div>
+          </div>
+
+          <div class="project-meta col-1 width-third">
+            <div class="project-description-hero margin-bottom">
+              <ul class="project-info-list">
+                <li class="project-item">Resume</li>
+              </ul>
+            </div>
+            <div class="project-description-hero margin-bottom">
+              <h4>Education</h4>
+              <ul class="project-info-list">
+                <li class="project-item"><a href="https://www.capilanou.ca/programs--courses/search--select/explore-our-areas-of-study/fine--applied-arts/idea-school-of-design/" target="_blank" rel="noopener">Capilano University</a></li>
+                <li class="project-item-2">Bachelor of Design in Visual Communication</li>
+                <li class="project-item-2">2023 - Present</li>
+              </ul>
+            </div>
+            <div class="project-description-hero margin-bottom">
+              <h4>Contact</h4>
+              <ul class="project-info-list">
+                <li class="project-item"><a href="https://www.linkedin.com/in/crescille-buyuccan/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li class="project-item"><a href="https://www.behance.net/crescille" target="_blank" rel="noopener">Behance</a></li>
+                <li class="project-item"><a href="https://www.instagram.com/chu.iim/" target="_blank" rel="noopener">Instagram</a></li>
+                <li class="project-item"><a href="mailto:crescilleb@gmail.com">Email</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
 
-  </div>
-  <div class="about-hint">Drag to explore</div>
-  <button class="about-scroll" type="button">Scroll for more ↓ </button>
-  <button class="about-home" type="button">Back to about</button>
 
-  <!-- Your photos: add as many as you like. More photos = fewer repeats. -->
-  <template class="about-images">
-    <img src="assets/Images/Placeholder-Portrait.jpg" alt="Photo 1">
-    <img src="assets/Images/Placeholder-Portrait2.jpg" alt="Photo 2">
-    <img src="assets/Images/Placeholder-Portrait3.jpg" alt="Photo 3">
-  </template>
-</section>
-
-<!-- Drag canvas script: keep this after the section above -->
-<script>
-// About page drag canvas: photos around the About text on a board that never ends.
-// Add or remove photos in the <template class="about-images"> in your HTML.
-(() => {
-  document.querySelectorAll('.about-canvas').forEach(init);
-
-  function init(stage) {
-    const world     = stage.querySelector('.about-world');
-    const hint      = stage.querySelector('.about-hint');
-    const center    = stage.querySelector('.about-center');
-    const scrollBtn = stage.querySelector('.about-scroll');
-    const homeBtn   = stage.querySelector('.about-home');
-    const srcs = [...stage.querySelector('template.about-images').content.querySelectorAll('img')]
-                   .map(img => ({ src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' }));
-    if (!srcs.length) return;
-
-    // ---- Settings you can tweak ----
-    const NEAR_GAP = [18, 56];           // how close the nearest photos sit to the text (min, max px)
-    const NEAR_COUNT = 10;               // photos placed right around the text
-    const TILE_W = 1400, TILE_H = 1150;  // size of the repeating area further out
-    const COUNT = 18;                    // photos per repeating area
-    const GAP = 28;                      // minimum space between photos
-    const WIDTHS = [150, 170, 190, 210, 240];
-
-    let seed = 11;
-    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const safeTop    = () => parseFloat(getComputedStyle(stage).getPropertyValue('--about-safe-top')) || 0;
-    const safeBottom = () => parseFloat(getComputedStyle(stage).getPropertyValue('--about-safe-bottom')) || 0;
-
-    // Read each photo's shape so it isn't cropped badly
-    // Load and decode each photo once up front, so new copies appear instantly while dragging
-    Promise.all(srcs.map(s => new Promise(res => {
-      const im = new Image();
-      im.decoding = 'async';
-      im.onload  = () => {
-        s.ar = im.naturalWidth / im.naturalHeight;
-        s.keep = im;                                   // keep it decoded in memory
-        (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(res);
-      };
-      im.onerror = () => { s.ar = 3 / 4; res(); };
-      im.src = s.src;
-    }))).then(() => { ready = true; onSize(); });
-
-    // ---- Layout ----
-    // "near" photos are placed once, hugging the text.
-    // "tiled" photos fill a repeating area that copies itself forever in every direction.
-    let near = [], tiled = [], blockers = [], laidOutFor = '', photoN = 0, introDone = false;
-    setTimeout(() => { introDone = true; }, 1500);
-    const live = new Map();
-    const hits = (a, b, gap) =>
-      a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
-    const make = () => {
-      const photo = srcs[photoN++ % srcs.length];
-      const w = WIDTHS[Math.floor(rand() * WIDTHS.length)];
-      return { photo, w, h: Math.round(w / photo.ar), tilt: ((rand() - .5) * 4).toFixed(1) + 'deg' };
-    };
-
-    function layout() {
-      seed = 11; photoN = 0;
-      for (const el of live.values()) el.remove();
-      live.clear();
-      near = []; tiled = [];
-      const cw = center.offsetWidth, ch = center.offsetHeight;
-      const box = { x: -cw / 2, y: -ch / 2, w: cw, h: ch };
-
-      // 1) photos right next to the text, going round all four sides
-      for (let tries = 0; near.length < NEAR_COUNT && tries < 6000; tries++) {
-        const c = make();
-        const g = NEAR_GAP[0] + rand() * (NEAR_GAP[1] - NEAR_GAP[0]);
-        const side = near.length % 4;
-        if (side === 0) { c.x = box.x - g - c.w;   c.y = box.y - c.h / 2 + rand() * box.h; }
-        if (side === 1) { c.x = box.x + box.w + g; c.y = box.y - c.h / 2 + rand() * box.h; }
-        if (side === 2) { c.y = box.y - g - c.h;   c.x = box.x - c.w / 2 + rand() * box.w; }
-        if (side === 3) { c.y = box.y + box.h + g; c.x = box.x - c.w / 2 + rand() * box.w; }
-        if (!hits(c, box, NEAR_GAP[0] - 1) && !near.some(o => hits(c, o, GAP))) near.push(c);
-        else photoN--;
-      }
-      // the text and the near photos block the repeating photos from landing on them
-      blockers = [{ ...box }, ...near];
-
-      // 2) the repeating area, scattered at random; wraps at its edges so copies never collide
-      const wrapHits = (a, b) => {
-        for (const dx of [-TILE_W, 0, TILE_W]) for (const dy of [-TILE_H, 0, TILE_H])
-          if (hits(a, { x: b.x + dx, y: b.y + dy, w: b.w, h: b.h }, GAP)) return true;
-        return false;
-      };
-      for (let tries = 0; tiled.length < COUNT && tries < 20000; tries++) {
-        const c = make();
-        c.x = rand() * TILE_W; c.y = rand() * TILE_H;
-        if (!tiled.some(o => wrapHits(c, o))) tiled.push(c);
-        else photoN--;
-      }
-      laidOutFor = `${cw}x${ch}`;
-    }
-
-    function addCard(key, c, x, y) {
-      let el = live.get(key);
-      if (!el) {
-        el = document.createElement('figure');
-        el.className = 'about-card';
-        el.style.cssText = `left:${x}px;top:${y}px;width:${c.w}px;height:${c.h}px`;
-        el.style.setProperty('--tilt', c.tilt);
-        const img = document.createElement('img');
-        img.src = c.photo.src; img.alt = c.photo.alt; img.draggable = false; img.decoding = 'sync';
-        el.appendChild(img);
-        if (introDone) el.classList.add('is-in', 'no-anim');      // appears instantly, no pop
-        else setTimeout(() => el.classList.add('is-in'), 20 + Math.random() * 200);
-        world.appendChild(el);
-        live.set(key, el);
-      }
-      return el;
-    }
-
-    // ---- Rendering: only the photos near the screen exist, so it stays light on phones ----
-    let ox = 0, oy = 0, vx = 0, vy = 0;
-    let frameQueued = false;
-    function scheduleRender() {          // draw at most once per screen refresh
-      if (frameQueued) return;
-      frameQueued = true;
-      requestAnimationFrame(() => { frameQueued = false; render(); });
-    }
-    function render() {
-      world.style.transform = `translate3d(${ox}px, ${oy}px, 0)`;
-      const m = 600, vw = stage.clientWidth, vh = stage.clientHeight;
-      const x0 = -ox - m, x1 = -ox + vw + m, y0 = -oy - m, y1 = -oy + vh + m;
-      const visible = (x, y, c) => !(x + c.w < x0 || x > x1 || y + c.h < y0 || y > y1);
-      const seen = new Set();
-
-      near.forEach((c, i) => {
-        if (!visible(c.x, c.y, c)) return;
-        const key = `n${i}`; seen.add(key); addCard(key, c, c.x, c.y);
-      });
-
-      const tx0 = Math.floor(x0 / TILE_W) - 1, tx1 = Math.floor(x1 / TILE_W);
-      const ty0 = Math.floor(y0 / TILE_H) - 1, ty1 = Math.floor(y1 / TILE_H);
-      for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
-        tiled.forEach((c, i) => {
-          const x = c.x + tx * TILE_W, y = c.y + ty * TILE_H;
-          if (!visible(x, y, c)) return;
-          const r = { x, y, w: c.w, h: c.h };
-          if (blockers.some(b => hits(r, b, GAP))) return;   // keep clear of the text + near photos
-          const key = `${i}:${tx}:${ty}`; seen.add(key); addCard(key, c, x, y);
-        });
-      }
-      for (const [key, el] of live) if (!seen.has(key)) { el.remove(); live.delete(key); }
-      // show "Back to about" once the text is mostly off screen
-      if (homeBtn) homeBtn.classList.toggle('is-visible', Math.hypot(ox - homeX(), oy - homeY()) > 250);
-    }
-
-    // The About text sits at the world's origin; "home" puts it between the header and the button
-    const homeX = () => stage.clientWidth / 2;
-    const homeY = () => (stage.clientHeight + safeTop() - safeBottom()) / 2;
-    function fitHeight() {             // make sure the canvas is tall enough for the About text
-      stage.style.minHeight = (center.offsetHeight + safeTop() + safeBottom() + 16) + 'px';
-    }
-
-    // The canvas may have no size yet when the script runs (page fade-ins, fonts loading...).
-    // Watch its size and centre on the About text once it has one.
-    let ready = false, userMoved = false;
-    function onSize() {
-      if (!ready || !stage.clientWidth || !stage.clientHeight) return;
-      fitHeight();
-      if (laidOutFor !== `${center.offsetWidth}x${center.offsetHeight}`) layout();
-      if (!userMoved) { ox = homeX(); oy = homeY(); }
-      render();
-    }
-    if ('ResizeObserver' in window) new ResizeObserver(onSize).observe(stage);
-    addEventListener('resize', onSize);
-    addEventListener('load', onSize);
-    if (document.fonts) document.fonts.ready.then(onSize);
-
-    // ---- Dragging with momentum ----
-    let dragging = false, moved = 0, lastX = 0, lastY = 0, lastT = 0, downCard = null;
-
-    stage.addEventListener('pointerdown', e => {
-      if (e.button !== 0) return;
-      if (e.target.closest('a, button')) return;   // let links and buttons work normally
-      dragging = true; moved = 0; vx = vy = 0;
-      lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
-      downCard = e.target.closest('.about-card');
-      stage.setPointerCapture(e.pointerId);
-    });
-    stage.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX, dy = e.clientY - lastY;
-      const now = performance.now(), dt = Math.max(1, now - lastT);
-      moved += Math.abs(dx) + Math.abs(dy);
-      if (moved > 4) { stage.classList.add('is-dragging'); userMoved = true; }
-      ox += dx; oy += dy;
-      vx = vx * .2 + (dx / dt * 16) * .8;
-      vy = vy * .2 + (dy / dt * 16) * .8;
-      lastX = e.clientX; lastY = e.clientY; lastT = now;
-      if (hint) hint.style.opacity = 0;
-      scheduleRender();
-    });
-    const end = () => {
-      if (!dragging) return;
-      dragging = false;
-      stage.classList.remove('is-dragging');
-      if (moved <= 4 && downCard) openLightbox(downCard.querySelector('img'));
-      if (performance.now() - lastT > 80) vx = vy = 0;
-      requestAnimationFrame(glide);
-    };
-    stage.addEventListener('pointerup', end);
-    stage.addEventListener('pointercancel', end);
-
-    function glide() {
-      if (dragging) return;
-      vx *= .95; vy *= .95;
-      if (Math.abs(vx) < .1 && Math.abs(vy) < .1) return;
-      ox += vx; oy += vy; render();
-      requestAnimationFrame(glide);
-    }
-
-    // "Back to about": glide back to the text
-    function animateTo(tx, ty, dur = 800) {
-      const sx = ox, sy = oy, t0 = performance.now(); vx = vy = 0;
-      const step = now => {
-        if (dragging) return;
-        const t = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - t, 3);
-        ox = sx + (tx - sx) * k; oy = sy + (ty - sy) * k; render();
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-    if (homeBtn) homeBtn.addEventListener('click', () => {
-      // after dragging far, jump close first so the trip back stays short and smooth
-      const dx = ox - homeX(), dy = oy - homeY(), far = 1500, d = Math.hypot(dx, dy);
-      if (d > far) { ox = homeX() + dx / d * far; oy = homeY() + dy / d * far; render(); }
-      userMoved = false;
-      animateTo(homeX(), homeY());
-    });
-
-    // Arrow keys when the canvas is focused
-    stage.addEventListener('keydown', e => {
-      const s = e.shiftKey ? 240 : 80;
-      const d = { ArrowLeft: [s, 0], ArrowRight: [-s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key];
-      if (!d) return;
-      e.preventDefault(); userMoved = true; ox += d[0]; oy += d[1]; render();
-    });
-
-    // ---- Keep the bottom button on screen even if the canvas is taller than the window ----
-    function pinButtons() {
-      const r = stage.getBoundingClientRect();
-      const visibleBottom = Math.min(stage.clientHeight, innerHeight - r.top);
-      stage.style.setProperty('--about-bottom', Math.max(0, stage.clientHeight - visibleBottom) + 'px');
-    }
-    addEventListener('scroll', pinButtons, { passive: true });
-    addEventListener('resize', pinButtons);
-    if ('ResizeObserver' in window) new ResizeObserver(pinButtons).observe(stage);
-
-    // ---- "Scroll for more": jump to the first visible section after the canvas ----
-    if (scrollBtn) scrollBtn.addEventListener('click', () => {
-      let next = stage.nextElementSibling;
-      while (next && (/^(SCRIPT|TEMPLATE|STYLE)$/.test(next.tagName) || !next.getClientRects().length)) next = next.nextElementSibling;
-      if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else window.scrollBy({ top: stage.clientHeight, behavior: 'smooth' });
-    });
-
-    // ---- Enlarged view ----
-    let lb = document.querySelector('.about-lightbox');
-    if (!lb) {
-      lb = document.createElement('div');
-      lb.className = 'about-lightbox';
-      lb.innerHTML = '<img alt="">';
-      document.body.appendChild(lb);
-      lb.addEventListener('click', () => lb.classList.remove('is-open'));
-      addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('is-open'); });
-    }
-    function openLightbox(img) {
-      const big = lb.querySelector('img');
-      big.src = img.src; big.alt = img.alt;
-      lb.classList.add('is-open');
-    }
-  }
-})();
-</script>
 
 <section class="portfolio">
-  <h2 class="uppercase-heading work-accordion-heading">Achievements (03)</h2>
+  <h2 class="uppercase-heading work-accordion-heading">Achievements (04)</h2>
 
   <ul class="work-accordion">
     <li class="work-accordion-item">
       <a class="work-accordion-head" href="https://www.appliedartsmag.com/winners/student/nanijauniaravit-you-will-be-found-w472/?year=2025" target="_blank" rel="noopener">
-        <span class="work-accordion-num">(2025)</span>
-        <h2 class="work-grid-project-title"><span>Applied Arts Student Award Winner</span></h2>
+        <span class="work-accordion-num">2025</span>
+        <h2 class="work-grid-project-title"><span>Applied Arts Student Award / Winner</span></h2>
         <h4 class="work-grid-project-category">Nanijauniaravit: You will be found</h4>
         <svg class="work-accordion-arrow" width="28" height="28" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
       </a>
@@ -364,8 +107,8 @@
 
     <li class="work-accordion-item">
       <a class="work-accordion-head" href="404.html">
-        <span class="work-accordion-num">(2025)</span>
-        <h2 class="work-grid-project-title"><span>Salazar Awards Honourable Mention</span></h2>
+        <span class="work-accordion-num">2025</span>
+        <h2 class="work-grid-project-title"><span>Salazar Awards / Honourable Mention</span></h2>
         <h4 class="work-grid-project-category">Nanijauniaravit: You will be found</h4>
         <svg class="work-accordion-arrow" width="28" height="28" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
       </a>
@@ -373,55 +116,72 @@
 
     <li class="work-accordion-item">
       <a class="work-accordion-head" href="404.html">
-        <span class="work-accordion-num">(2025)</span>
-        <h2 class="work-grid-project-title"><span>Jim Rimmer Scholarship Award Honourable Mention</span></h2>
+        <span class="work-accordion-num">2025</span>
+        <h2 class="work-grid-project-title"><span>Jim Rimmer Scholarship Award / Honourable Mention</span></h2>
         <h4 class="work-grid-project-category">Through & Through</h4>
         <svg class="work-accordion-arrow" width="28" height="28" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
       </a>
     </li>
+
+        <li class="work-accordion-item">
+      <a class="work-accordion-head">
+        <span class="work-accordion-num">2023-2025</span>
+        <h2 class="work-grid-project-title"><span>Dean's List</span></h2>
+        <svg class="work-accordion-arrow" width="28" height="28" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+      </a>
+    </li>
+
   </ul>
 </section>
 
-<ul class="footer-closer">
-  <li class="footer-contact-social">
-    <ul class="footer-socials-list">
-      <h2>Social</h2>
-      <li class="footer-item"><a href="https://www.instagram.com/chu.iim/" class="nav-link-primary"><span>Instagram</span></a></li>
-      <li class="footer-item"><a href="https://www.linkedin.com/in/crescille-buyuccan/" class="nav-link-primary"><span>LinkedIn</span></a></li>
-      <li class="footer-item"><a href="https://www.behance.net/crescille" class="nav-link-primary"><span>Behance</span></a></li>
-    </ul>
-  </li>
+<section class="about-extra" aria-labelledby="about-extra-heading">
+  <h2 id="about-extra-heading" class="uppercase-heading work-accordion-heading">No clue where to put these</h2>
 
-  <li class="footer-explore">
-    <ul class="footer-socials-list-explore">
-      <h2>Explore</h2>
-      <li class="footer-item"><a href="work.html" class="nav-link-primary"><span>Work</span></a></li>
-      <li class="footer-item"><a href="play.html" class="nav-link-primary"><span>Play</span></a></li>
-      <li class="footer-item"><a href="about.html" class="nav-link-primary"><span>About</span></a></li>
-    </ul>
-  </li>
-</ul>
+  <ul class="about-extra-grid">
+    <li class="about-extra-item">
+      <figure>
+        <div class="about-extra-media"><img src="assets/extra/airplane.jpg" alt="Describe the photo" loading="lazy" /></div>
+        <figcaption><span>&#x1F4F7;</span><span class="about-extra-type">Fig 1</span></figcaption>
+      </figure>
+    </li>
 
-<ul class="footer-global">
-  <li class="footer-bottom">
-    <div class="footer-tag-wrapper">
-      <img class="footer-tag-gif" src="assets/Images/footer-dap.gif" width="300" height="300" alt="" />
-      <h6 class="footer-tag">Let's connect</h6>
-    </div>
-    <div class="footer-bottom-row">
-      <p class="footer-fineprint">
-        &copy; <span id="copyright-years">2020-</span>. Designed &amp; Coded by yours truly
-      </p>
-      <p class="footer-scroll-top"><a href="#top">▲ Back to top</a></p>
-    </div>
-  </li>
-</ul>
+    <li class="about-extra-item">
+      <figure>
+        <div class="about-extra-media"><img src="assets/extra/copenhagen.jpg" alt="Describe the photo" loading="lazy" /></div>
+        <figcaption><span>&#x1F4F7;</span><span class="about-extra-type">Fig 2</span></figcaption>
+      </figure>
+    </li>
 
-<script>
-  document.getElementById("copyright-years").textContent += new Date().getFullYear();
-</script>
+    <li class="about-extra-item">
+      <figure>
+        <div class="about-extra-media"><img src="assets/extra/nature.jpg" alt="Describe the photo" loading="lazy" /></div>
+        <figcaption><span>&#x1F4F7;</span><span class="about-extra-type">Fig 3</span></figcaption>
+      </figure>
+    </li>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <li class="about-extra-item">
+      <figure>
+        <div class="about-extra-media"><img src="assets/extra/concert.jpg" alt="Describe the photo" loading="lazy" /></div>
+        <figcaption><span>&#x1F4F7;</span><span class="about-extra-type">Fig 4</span></figcaption>
+      </figure>
+    </li>
+
+    <li class="about-extra-item">
+      <figure>
+        <div class="about-extra-media"><img src="assets/extra/steveston.jpg" alt="Describe the photo" loading="lazy" /></div>
+        <figcaption><span>&#x1F4F7;</span><span class="about-extra-type">Fig 5</span></figcaption>
+      </figure>
+    </li>
+
+    <li class="about-extra-item">
+      <figure>
+        <div class="about-extra-media"><img src="assets/extra/deer.jpg" alt="Describe the photo" loading="lazy" /></div>
+        <figcaption><span>&#x1F4F7;</span><span class="about-extra-type">Fig 6</span></figcaption>
+      </figure>
+    </li>
+  </ul>
+</section>
+
 
 <script>
   const gridItems = document.querySelectorAll(".work-page-grid-item, .work-accordion-item");
@@ -449,22 +209,18 @@
   document.addEventListener("DOMContentLoaded", () => {
     const cursor = document.createElement("div");
     cursor.id = "cursor";
-    cursor.innerHTML = `<span class="info">view</span>`;
     document.body.appendChild(cursor);
 
     document.addEventListener("mousemove", (e) => {
-      cursor.style.left = e.clientX + "px";
-      cursor.style.top = e.clientY + "px";
+      cursor.style.left = Math.round(e.clientX) + "px";
+      cursor.style.top = Math.round(e.clientY) + "px";
     });
 
-    document.querySelectorAll("a").forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        cursor.classList.add("hovering");
-      });
-      el.addEventListener("mouseleave", () => {
-        cursor.classList.remove("hovering");
-      });
+    const hoverTargets = "a, button, [role='button'], .grayscale";
+    document.addEventListener("mouseover", (e) => {
+      cursor.classList.toggle("hovering", !!e.target.closest(hoverTargets));
     });
+    document.addEventListener("mouseleave", () => cursor.classList.remove("hovering"));
   });
 </script>
 
@@ -527,6 +283,55 @@
       window.addEventListener("load", check);
       check();
     }
+  })();
+</script>
+
+<script>
+  (() => {
+    const els = document.querySelectorAll("[data-type-in]");
+    if (!els.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    // Same idea as the Work page: every letter in place but invisible,
+    // so the layout never jumps. Keeps any <span> inside (e.g. a count).
+    function prepare(el) {
+      const letters = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      textNodes.forEach((node) => {
+        const text = node.textContent.replace(/\s+/g, " ");
+        const frag = document.createDocumentFragment();
+        Array.from(text).forEach((ch) => {
+          const span = document.createElement("span");
+          span.textContent = ch;
+          span.style.visibility = "hidden";
+          frag.appendChild(span);
+          letters.push(span);
+        });
+        node.replaceWith(frag);
+      });
+      return letters;
+    }
+
+    const jobs = [...els].map((el) => ({
+      letters: prepare(el),
+      speed: Number(el.dataset.typeIn) || 12, // ms per letter
+    }));
+
+    (async () => {
+      await wait(100);
+      for (const job of jobs) {
+        for (const letter of job.letters) {
+          letter.style.visibility = "visible";
+          await wait(job.speed);
+        }
+        await wait(120); // same pause between lines as the Work page
+      }
+    })();
   })();
 </script>
 

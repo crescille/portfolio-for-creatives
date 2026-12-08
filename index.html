@@ -2,32 +2,120 @@
 <html lang="en">
   <head>
     <title>Crescille Buyuccan Portfolio</title>
-    <meta name="description" content="When writing a meta description, keep it between 140 and 160 characters so Google can display your entire message. Don’t forget to include your keyword!" />
+    <meta name="description" content="Crescille Buyuccan is a Vancouver-based branding designer exploring visual identity, digital design and motion, approaching projects with curiosity and play." />
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content="10; url=work.html" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Backup redirect in case JavaScript is off -->
+    <meta http-equiv="refresh" content="6; url=work.html" />
+
+    <link rel="canonical" href="https://YOUR-DOMAIN.com/work.html" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Crescille Buyuccan" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Crescille Buyuccan" />
+    <meta property="og:title" content="Crescille Buyuccan | Branding Designer in Vancouver, BC" />
+    <meta property="og:description" content="A Vancouver-based branding designer exploring visual identity, digital design and motion, approaching projects with curiosity and play." />
+    <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/screenshot.jpg" />
+    <meta property="og:image:alt" content="Crescille Buyuccan's portfolio" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Crescille Buyuccan | Branding Designer in Vancouver, BC" />
+    <meta name="twitter:description" content="A Vancouver-based branding designer exploring visual identity, digital design and motion." />
+    <meta name="twitter:image" content="https://YOUR-DOMAIN.com/screenshot.jpg" />
+
     <link rel="icon" type="image/svg+xml" href="assets/branding-images/crescille-buyuccan--logo--branding.svg" />
-    <link rel="icon" type="image/png" href="assets/branding-images/crescille-buyuccan--logo--branding.svg" />
-    <meta property="og:image" content="screenshot.jpg" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="./styles/style.css" />
-    <link rel="stylesheet" href="./styles/interactive-blobs.css" />
   </head>
- 
+
   <body class="holding-page">
-    <div class="holding-page-wrapper">
-      <div class="holding-page-inner-container">
-        <a href="work.html">
-          <figure class="holding-page-animation">
-            <img src="assets/images/footer-running.gif" alt="Your portfolio logo" />
-          </figure>
-          <p>Uhhm you're not suppose to be here
-          <br>
-          Portfolio is under construction...
-          <br>
-          Click here to go to the main page
-        </p>
-        </a>
+    <!-- Intro loader -->
+    <div class="intro" id="intro">
+      <div class="intro-dots" aria-hidden="true">
+        <span class="intro-sq"><span class="intro-shape"></span></span>
+        <span class="intro-sq"><span class="intro-shape"></span></span>
+        <span class="intro-sq"><span class="intro-shape"></span></span>
+        <span class="intro-sq" id="introLast"><span class="intro-shape"></span></span>
       </div>
+      <p class="intro-word" id="introWord" aria-label="Hello"></p>
+    </div>
+
+    <!-- Shown if JavaScript is off -->
+    <noscript>
+      <p style="padding: 2rem;">Loading… <a href="work.html">Go to the work page</a></p>
+    </noscript>
+
+    <script>
+      (async () => {
+        const intro = document.getElementById("intro");
+        const word = document.getElementById("introWord");
+        const last = document.getElementById("introLast");
+        const goToWork = () => { window.location.href = "work.html"; };
+
+        // Let the Work page know the intro already played, so it doesn't play twice
+        try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+
+        // Reduced-motion visitors skip straight to Work
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          word.textContent = "Kumusta";
+          setTimeout(goToWork, 600);
+          return;
+        }
+
+        // Same speeds as the Work page greeting
+        const GREETINGS = ["Hey", "Bonjour", "Kumusta"];
+        const TYPE_SPEED = 90;
+        const ERASE_SPEED = 25;
+        const HOLD = 220;
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        // Last square turns into the star mid-air on its 2nd bounce
+        setTimeout(() => last.classList.add("is-star"), 1220);
+
+        await wait(100);
+        for (let i = 0; i < GREETINGS.length; i++) {
+          const letters = Array.from(GREETINGS[i]);
+          for (let c = 1; c <= letters.length; c++) {
+            word.textContent = letters.slice(0, c).join("");
+            await wait(TYPE_SPEED);
+          }
+          if (i === GREETINGS.length - 1) break;   // keep the last one on screen
+          await wait(HOLD);
+          for (let c = letters.length - 1; c >= 0; c--) {
+            word.textContent = letters.slice(0, c).join("");
+            await wait(ERASE_SPEED);
+          }
+          await wait(80);
+        }
+
+        await wait(1500);
+        intro.classList.add("is-done"); 
+        await wait(900);
+        goToWork();
+      })();
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const cursor = document.createElement("div");
+        cursor.id = "cursor";
+        document.body.appendChild(cursor);
+
+        document.addEventListener("mousemove", (e) => {
+          cursor.style.left = Math.round(e.clientX) + "px";
+          cursor.style.top = Math.round(e.clientY) + "px";
+        });
+
+        const hoverTargets = "a, button, [role='button'], .grayscale";
+        document.addEventListener("mouseover", (e) => {
+          cursor.classList.toggle("hovering", !!e.target.closest(hoverTargets));
+        });
+        document.addEventListener("mouseleave", () => cursor.classList.remove("hovering"));
+      });
+    </script>
   </body>
+</html>
+
+  

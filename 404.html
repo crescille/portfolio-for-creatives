@@ -13,15 +13,17 @@
     <link rel="stylesheet" href="./styles/style.css" />
   </head>
 
-      </header>
-      
-      <body class="br-page">
+  <body class="br-page">
 <main class="br-stage">
   <p class="br-tag">[ You’ve entered the backrooms ]</p>
 
   <div class="br-photo" id="brPhoto" role="img" aria-label="An empty yellow office hallway under fluorescent lights"></div>
 
-  <h1 class="br-big" aria-label="404 File Not Found">404/404/404<span class="br-thumb"></span></h1>
+  <h1 class="br-big" aria-label="404 File Not Found">
+    <span class="br-row"><span class="br-track"><span>404/404/404/</span><span aria-hidden="true">404/404/404/</span></span></span>
+    <span class="br-row br-row--reverse" aria-hidden="true"><span class="br-track"><span>404/404/404/</span><span>404/404/404/</span></span></span>
+    <span class="br-row" aria-hidden="true"><span class="br-track"><span>404/404/404/</span><span>404/404/404/</span></span></span>
+  </h1>
 
   <nav class="br-doors" aria-label="Exits">
     <a href="work.html" class="br-door">[ Take me <u>back</u>...]</a>
@@ -42,29 +44,23 @@
   <div class="br-console br-console-right" id="brConsole2" aria-hidden="true"></div>
   
 </main>
-    </section>
-    
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const cursor = document.createElement("div");
     cursor.id = "cursor";
-    cursor.innerHTML = `<span class="info">view</span>`;
     document.body.appendChild(cursor);
 
     document.addEventListener("mousemove", (e) => {
-      cursor.style.left = e.clientX + "px";
-      cursor.style.top = e.clientY + "px";
+      cursor.style.left = Math.round(e.clientX) + "px";
+      cursor.style.top = Math.round(e.clientY) + "px";
     });
 
-    document.querySelectorAll("a").forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        cursor.classList.add("hovering");
-      });
-      el.addEventListener("mouseleave", () => {
-        cursor.classList.remove("hovering");
-      });
+    const hoverTargets = "a, button, [role='button'], .grayscale";
+    document.addEventListener("mouseover", (e) => {
+      cursor.classList.toggle("hovering", !!e.target.closest(hoverTargets));
     });
+    document.addEventListener("mouseleave", () => cursor.classList.remove("hovering"));
   });
 </script>
 
@@ -250,7 +246,5 @@ const PC_ICON = `<span class="br-ic-pc" aria-hidden="true"></span>`;
       ], 4200);
     })();
 </script>
-
-
   </body>
 </html>
