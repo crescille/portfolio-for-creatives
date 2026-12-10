@@ -3736,7 +3736,6 @@ html.intro-lock { overflow: hidden; }         /* no scrolling while it plays */
   left: var(--padding-medium);
   width: 3rem;
   height: auto;
-<<<<<<< HEAD
 }
 
 
@@ -3916,6 +3915,4 @@ a.uc-go:visited {
 
 .br-doors a span {
   display: inline-block;
-=======
->>>>>>> parent of 5f59086 (yup)
 }
