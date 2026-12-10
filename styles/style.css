@@ -3746,8 +3746,8 @@ html.intro-lock { overflow: hidden; }         /* no scrolling while it plays */
 
 /* The grey "pin" card */
 .uc-card {
-  container-type: inline-size;      /* NEW: lets the text size itself to the card */
-  min-width: 0;                     /* NEW: stops the card growing wider than the button */
+  container-type: inline-size; 
+  min-width: 0;                
   background: #e8e8e8;
   aspect-ratio: 1 / 1;
   display: grid;
