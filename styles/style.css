@@ -3916,3 +3916,116 @@ a.uc-go:visited {
 .br-doors a span {
   display: inline-block;
 }
+
+.spotify-embed {
+  max-width: 600px;
+}
+
+.spotify-embed iframe {
+  border: 0;
+  border-radius: 12px;
+  display: block;
+}
+
+/* ============================================================== */
+/* DANCE BREAK 404                                                 */
+/* ============================================================== */
+
+:root {
+  --beat: 0.472s;   /* 90 BPM. Bigger = slower */
+}
+
+/* Star behind the 404 (shape + colour come from .marquee-star) */
+.dj-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  z-index: 1;
+}
+
+/* Star can overlap the tag and copy, but they stay readable on top of it */
+.error-headline-wrapper > :not(.dj-hero) {
+  position: relative;
+  z-index: 2;
+}
+
+.dj-hero .marquee-star {
+  position: absolute;
+  width: min(95vw, 36rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  animation:
+    cursor-spin-plain calc(var(--beat) * 32) linear infinite,
+    dj-colour calc(var(--beat) * 8) steps(1) infinite;
+}
+
+@keyframes dj-colour {
+  0%  { background: #E26F1F; }
+  25% { background: #98B2C9; }
+  50% { background: #B3AB2C; }
+  75% { background: #98B2C9; }
+}
+
+/* Bigger 404 (the rest comes from .play-hero-title) */
+.dj-hero .play-hero-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: clamp(7rem, 30vw, 20rem);
+}
+
+.dj-hero .play-hero-title span {
+  display: inline-block;
+  animation: dj-bop var(--beat) ease-in-out infinite alternate;
+}
+
+.dj-hero .play-hero-title span:nth-child(2) {
+  animation-delay: calc(var(--beat) * -1);
+}
+
+@keyframes dj-bop {
+  from { transform: translateY(0) rotate(-4deg); }
+  to   { transform: translateY(-0.08em) rotate(4deg); }
+}
+
+/* Dancing cat in place of the 0 (it bounces with the digits) */
+.dj-cat img,
+.dj-cat video {
+  display: block;
+  height: 0.75em;
+  width: auto;
+  aspect-ratio: 16 / 15;
+  object-fit: cover;
+  margin: 0 0.05em;
+}
+
+/* Player and buttons share one width */
+.error-headline-wrapper .spotify-embed,
+.dj-actions {
+  width: 100%;
+  max-width: 420px;
+}
+
+.dj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dj-actions .uc-go {
+  flex: 1 1 180px;
+  margin-top: 0;
+}
+
+/* Hide the custom cursor over the Spotify player */
+body:has(.spotify-embed:hover) #cursor {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dj-hero .marquee-star,
+  .dj-hero .play-hero-title span {
+    animation: none;
+  }
+}

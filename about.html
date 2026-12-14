@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Crescille Buyuccan Portfolio | About Page</title>
-    <meta name="description" content="When writing a meta description, keep it between 140 and 160 characters so Google can display your entire message. Don’t forget to include your keyword!" />
+    <title>Crescille Buyuccan | About</title>
+    <meta name="description" content="Crescille Buyuccan is a curious brand designer exploring visual identity, digital design, motion, and illustration through playful, unexpected ideas." />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="assets/branding-images/favicon.svg" />
@@ -18,7 +18,6 @@
     <section>
       <header class="hero-header">
         <ul class="nav-branding">
-          <!-- Logo (standalone LI) -->
           <li class="nav-branding-logo">
             <a href="work.html">
               <img src="assets/branding-images/crescille-buyuccan--logo--branding.svg" alt="Your portfolio logo" />
@@ -65,7 +64,7 @@
           <div class="project-meta col-1 width-third">
             <div class="project-description-hero margin-bottom">
               <ul class="project-info-list">
-                <li class="project-item">Resume</li>
+                <li class="project-item"> <a href="404.html" target="_blank" rel="noopener"> Resume</a></li>
               </ul>
             </div>
             <div class="project-description-hero margin-bottom">
@@ -76,6 +75,18 @@
                 <li class="project-item-2">2023 - Present</li>
               </ul>
             </div>
+            <div class="project-description-hero margin-bottom">
+              <h4>Experience</h4>
+              <ul class="project-info-list">
+                <li class="project-item"><a href="https://brnchd.com" target="_blank" rel="noopener">Brainchild </a></li>
+                <li class="project-item-2">Graphic Design Mentorship</li>
+                <li class="project-item-2">Oct 2025 - Dec 2025</li>
+                <li class="project-item"><a href="https://brnchd.com" target="_blank" rel="noopener"> TBD</a></li>
+                <li class="project-item-2">Practicum</li>
+                <li class="project-item-2">Feb 2027 - Apr 2027</li>
+
+              </ul>
+              </div>
             <div class="project-description-hero margin-bottom">
               <h4>Contact</h4>
               <ul class="project-info-list">
@@ -93,7 +104,7 @@
 
 
 <section class="portfolio">
-  <h2 class="uppercase-heading work-accordion-heading">Achievements (04)</h2>
+  <h2 class="uppercase-heading work-accordion-heading">Achievements (03)</h2>
 
   <ul class="work-accordion">
     <li class="work-accordion-item">
@@ -122,15 +133,6 @@
         <svg class="work-accordion-arrow" width="28" height="28" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
       </a>
     </li>
-
-        <li class="work-accordion-item">
-      <a class="work-accordion-head">
-        <span class="work-accordion-num">2023-2025</span>
-        <h2 class="work-grid-project-title"><span>Dean's List</span></h2>
-        <svg class="work-accordion-arrow" width="28" height="28" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
-      </a>
-    </li>
-
   </ul>
 </section>
 
@@ -182,6 +184,22 @@
   </ul>
 </section>
 
+
+
+<ul class="footer-global">
+  <li class="footer-bottom">
+    <div class="footer-bottom-row">
+      <p class="footer-fineprint">
+        &copy; <span id="copyright-years">2023-</span>. Designed &amp; Coded by Crescille Buyuccan
+      </p>
+      <p class="footer-scroll-top"><a href="#top">▲ Ctrl + Z </a></p>
+    </div>
+  </li>
+</ul>
+
+<script>
+  document.getElementById("copyright-years").textContent += new Date().getFullYear();
+</script>
 
 <script>
   const gridItems = document.querySelectorAll(".work-page-grid-item, .work-accordion-item");
