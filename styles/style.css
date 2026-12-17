@@ -1337,8 +1337,6 @@ a.nav-link-primary:hover {
   justify-content: flex-start;
   flex-direction: column;
   width: 100%;
-  padding-top: var(--padding-small);
-  padding-bottom: var(--padding-small);
 }
 
 /* Column styles for one-column, two-column and four-column layouts (mobile-first) */
